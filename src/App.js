@@ -7,7 +7,7 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Services from "./Pages/Services";
 import Gallery from "./Pages/Gallery";
-import Contact from "./Pages/Contect";
+import Contact from "./Pages/Contact";
 
 import "./index.css";
 
