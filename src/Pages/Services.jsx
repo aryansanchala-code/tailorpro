@@ -1,84 +1,69 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 
-const allServices = [
-  { cat: "Men", icon: "🤵", title: "Custom Suit", price: "₹6,500", text: "2-piece / 3-piece premium suit, perfect fitting." },
-  { cat: "Men", icon: "🧥", title: "Blazer", price: "₹3,500", text: "Smart casual ane formal blazer, custom design." },
-  { cat: "Men", icon: "👔", title: "Formal Shirt", price: "₹900", text: "Premium cotton shirt, tamara mapa mujab." },
-  { cat: "Men", icon: "👖", title: "Trouser", price: "₹1,100", text: "Comfortable ane stylish trouser perfect fit." },
-  { cat: "Women", icon: "👗", title: "Designer Blouse", price: "₹800", text: "Latest pattern, perfect stitching." },
-  { cat: "Women", icon: "🥻", title: "Lehenga Choli", price: "₹4,500", text: "Wedding & festive special lehenga." },
-  { cat: "Women", icon: "👚", title: "Salwar Suit", price: "₹1,800", text: "Custom salwar kameez, elegant designs." },
-  { cat: "Women", icon: "🧣", title: "Gown", price: "₹3,200", text: "Party & wedding gown, premium finish." },
-  { cat: "Alteration", icon: "🧵", title: "Length Alteration", price: "₹150", text: "Pant, shirt, dress ni length fast ma." },
-  { cat: "Alteration", icon: "📏", title: "Fitting Alteration", price: "₹300", text: "Loose/tight kapda ne perfect fit." },
-  { cat: "Alteration", icon: "🪡", title: "Zip & Repair", price: "₹100", text: "Zip, button ane nana repair kaam." },
-];
-
-const tabs = ["All", "Men", "Women", "Alteration"];
-
 function Services() {
-  const [active, setActive] = useState("All");
-
-  const list =
-    active === "All"
-      ? allServices
-      : allServices.filter((s) => s.cat === active);
+  const services = [
+    {
+      image: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&w=800&q=85",
+      title: "Custom Suits",
+      description: "Premium custom-made suits with elegant fitting."
+    },
+    {
+      image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=85",
+      title: "Blazers",
+      description: "Stylish blazers for formal and special occasions."
+    },
+    {
+      image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=85",
+      title: "Shirts & Trousers",
+      description: "Comfortable and perfectly fitted everyday wear."
+    },
+    {
+      image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85",
+      title: "Women's Wear",
+      description: "Beautiful outfits designed with personal attention."
+    },
+    {
+      image: "https://images.unsplash.com/photo-1566206091558-7f218b696731?auto=format&fit=crop&w=800&q=85",
+      title: "Traditional Wear",
+      description: "Elegant traditional outfits for memorable occasions."
+    },
+    {
+      image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=85",
+      title: "Alterations",
+      description: "Professional alterations for a comfortable fit."
+    }
+  ];
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <p className="tag fade-up">What We Offer</p>
-
-          <h1 className="fade-up d1">
-            Our <span className="gold-text">Services</span>
-          </h1>
-
-          <p className="fade-up d2">
-            Darek jarurat mate perfect tailoring solution.
-          </p>
+          <p className="eyebrow">WHAT WE OFFER</p>
+          <h1>Our <span>Services</span></h1>
+          <p>Designed with care. Tailored for perfection.</p>
         </div>
       </section>
 
-      <section>
+      <section className="section-padding">
         <div className="container">
 
-          <div className="tabs">
-            {tabs.map((t) => (
-              <button
-                key={t}
-                className={`tab ${active === t ? "tab-active" : ""}`}
-                onClick={() => setActive(t)}
-              >
-                {t}
-              </button>
-            ))}
+          <div className="section-heading">
+            <p className="eyebrow">MADE FOR YOUR STYLE</p>
+            <h2>Explore Our <span>Collection</span></h2>
           </div>
 
-          <div className="grid-4" key={active}>
-            {list.map((s, i) => (
-              <div
-                key={s.title}
-                className="card pop-in"
-                style={{ animationDelay: `${i * 0.07}s` }}
-              >
-                <div className="card-icon">{s.icon}</div>
-
-                <h3>{s.title}</h3>
-
-                <p>{s.text}</p>
-
-                <div className="price-row">
-                  <span className="price">
-                    Starting {s.price}
-                  </span>
-
-                  <Link to="/contact" className="mini-btn">
-                    Book →
-                  </Link>
+          <div className="products-grid">
+            {services.map((service, index) => (
+              <div className="product-card" key={index}>
+                <div className="product-image">
+                  <img src={service.image} alt={service.title} />
                 </div>
 
+                <div className="product-info">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <Link to="/contact">Book This Service ↗</Link>
+                </div>
               </div>
             ))}
           </div>

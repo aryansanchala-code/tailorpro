@@ -1,105 +1,74 @@
-const values = [
-  { icon: "🎯", title: "Precision", text: "Darek stitch ma accuracy ane perfection." },
-  { icon: "🧶", title: "Premium Fabric", text: "Best quality fabrics, long-lasting comfort." },
-  { icon: "⏱️", title: "On-Time Delivery", text: "Tamara samay ni kimat, vachan mujab delivery." },
-  { icon: "💎", title: "Custom Design", text: "Tamari personality mujab unique designs." },
-];
-
-const timeline = [
-  { year: "2005", text: "Nani dukan thi shuruaat." },
-  { year: "2012", text: "Custom suit & designer wear ni shuruaat." },
-  { year: "2018", text: "Bijo showroom ane 15+ expert tailors." },
-  { year: "2024", text: "5000+ khush customers nu vishwas." },
-];
+import { Link } from "react-router-dom";
 
 function About() {
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <p className="tag fade-up">About Us</p>
-          <h1 className="fade-up d1">
-            Our <span className="gold-text">Story</span>
-          </h1>
-          <p className="fade-up d2">
-            Craftsmanship, passion ane perfection nu sumel.
-          </p>
+          <p className="eyebrow">GET TO KNOW US</p>
+          <h1>About <span>TailorPro</span></h1>
+          <p>Where creativity meets craftsmanship.</p>
         </div>
       </section>
 
-      <section>
-        <div className="container about-grid">
-          <div className="about-img reveal">
-            <div className="about-box">
-              <span>✂️</span>
-              <h3>15+ Years</h3>
-              <p>of Tailoring Excellence</p>
+      <section className="section-padding">
+        <div className="container intro-grid">
+
+          <div className="intro-image">
+            <img
+              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85"
+              alt="Fashion and tailoring"
+            />
+          </div>
+
+          <div className="intro-content">
+            <p className="eyebrow">OUR STORY</p>
+            <h2>Crafting Style.<br /><span>Creating Confidence.</span></h2>
+
+            <p>
+              TailorPro is dedicated to creating clothing that reflects
+              individuality, comfort and elegance.
+            </p>
+
+            <p>
+              We believe great tailoring is more than stitching fabric.
+              It is about understanding your style, choosing the right
+              fit and paying attention to every detail.
+            </p>
+
+            <Link to="/contact" className="btn btn-dark">
+              Contact Us ↗
+            </Link>
+          </div>
+
+        </div>
+      </section>
+
+      <section className="services-section section-padding">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">WHAT MAKES US DIFFERENT</p>
+            <h2>Our <span>Values</span></h2>
+          </div>
+
+          <div className="service-grid">
+            <div className="service-card">
+              <div className="service-icon">✂</div>
+              <h3>Expert Craftsmanship</h3>
+              <p>Careful detailing and quality workmanship in every outfit.</p>
             </div>
-          </div>
 
-          <div className="reveal delay-2">
-            <p className="tag">Who We Are</p>
-            <h2>
-              Crafting Confidence,{" "}
-              <span className="gold-text">One Stitch</span> At A Time
-            </h2>
+            <div className="service-card">
+              <div className="service-icon">◇</div>
+              <h3>Perfect Fitting</h3>
+              <p>Every design is created with your comfort and fit in mind.</p>
+            </div>
 
-            <p className="about-text">
-              TailorPro ma amey 15 varsh thi vadhu samay thi traditional
-              craftsmanship ane modern fashion ne joddi ne perfect fitting
-              kapda taiyar karie chhie. Amaro mission che, darek customer ne
-              confidence ane comfort aapvo.
-            </p>
-
-            <p className="about-text">
-              Suit thi laine wedding wear sudhi, darek piece tamara mapa ane
-              pasand mujab hand-crafted hoy che.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="alt-bg">
-        <div className="container">
-          <div className="section-head reveal">
-            <p className="tag">Why Choose Us</p>
-            <h2>
-              Our <span className="gold-text">Values</span>
-            </h2>
-          </div>
-
-          <div className="grid-4">
-            {values.map((v, i) => (
-              <div
-                key={v.title}
-                className={`card reveal delay-${i + 1}`}
-              >
-                <div className="card-icon">{v.icon}</div>
-                <h3>{v.title}</h3>
-                <p>{v.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section>
-        <div className="container">
-          <div className="section-head reveal">
-            <p className="tag">Our Journey</p>
-            <h2>Milestones</h2>
-          </div>
-
-          <div className="timeline">
-            {timeline.map((t, i) => (
-              <div
-                key={t.year}
-                className={`time-item reveal delay-${i + 1}`}
-              >
-                <span className="time-year">{t.year}</span>
-                <p>{t.text}</p>
-              </div>
-            ))}
+            <div className="service-card">
+              <div className="service-icon">♢</div>
+              <h3>Personal Style</h3>
+              <p>Unique designs that match your personality and preferences.</p>
+            </div>
           </div>
         </div>
       </section>

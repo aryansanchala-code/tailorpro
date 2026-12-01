@@ -1,67 +1,43 @@
-import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
+import { useState } from "react";
 
 function Header() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
-
-    window.addEventListener("scroll", onScroll);
-
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const close = () => setOpen(false);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`hd ${scrolled ? "hd-scrolled" : ""}`}>
-      <div className="hd-bar">
+    <header className="header">
+      <div className="nav-container">
 
-        <Link to="/" className="hd-logo" onClick={close}>
-          <span className="hd-logo-icon">✂️</span>
-          <span className="hd-logo-text">
-            Tailor<b>Pro</b>
-          </span>
+        <Link to="/" className="logo" onClick={closeMenu}>
+          TAILOR<span>PRO.</span>
         </Link>
 
-        <nav className={`hd-menu ${open ? "hd-open" : ""}`}>
-          <NavLink to="/" end onClick={close}>Home</NavLink>
-          <NavLink to="/about" onClick={close}>About</NavLink>
-          <NavLink to="/services" onClick={close}>Services</NavLink>
-          <NavLink to="/contact" onClick={close}>Contact</NavLink>
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+
+        <nav className={menuOpen ? "nav-menu active" : "nav-menu"}>
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+          <NavLink to="/services" onClick={closeMenu}>Services</NavLink>
+          <NavLink to="/gallery" onClick={closeMenu}>Gallery</NavLink>
+          <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
 
           <Link
             to="/contact"
-            className="hd-cta hd-cta-mobile"
-            onClick={close}
+            className="nav-button"
+            onClick={closeMenu}
           >
-            Book Now
+            Book Appointment ↗
           </Link>
         </nav>
 
-        <div className="hd-right">
-
-          <a href="tel:+919876543210" className="hd-call">
-            📞 +91 98765 43210
-          </a>
-
-          <Link to="/contact" className="hd-cta hd-cta-desktop">
-            Book Now
-          </Link>
-
-          <button
-            className={`hd-burger ${open ? "hd-burger-active" : ""}`}
-            onClick={() => setOpen(!open)}
-            aria-label="Menu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-        </div>
       </div>
     </header>
   );

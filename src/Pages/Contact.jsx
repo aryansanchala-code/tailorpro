@@ -1,63 +1,40 @@
 import { useState } from "react";
 
-const WHATSAPP_NUMBER = "919876543210"; // Change to your WhatsApp number
+const WHATSAPP_NUMBER = "919876543210";
 
 function Contact() {
   const [form, setForm] = useState({
     name: "",
     phone: "",
     service: "Custom Suit",
-    message: "",
+    message: ""
   });
 
-  const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
-    if (name === "phone" && !/^\d*$/.test(value)) {
-      return;
-    }
+    if (name === "phone" && !/^\d*$/.test(value)) return;
 
-    setForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setErrors((prev) => ({
-      ...prev,
-      [name]: "",
-    }));
-
-    setSent(false);
-  };
-
-  const validate = () => {
-    const err = {};
-
-    if (!form.name.trim()) {
-      err.name = "Please enter your name.";
-    }
-
-    if (!/^[6-9]\d{9}$/.test(form.phone)) {
-      err.phone = "Please enter a valid 10-digit mobile number.";
-    }
-
-    return err;
+    setForm({ ...form, [name]: value });
+    setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const err = validate();
-    setErrors(err);
-
-    if (Object.keys(err).length > 0) {
+    if (!form.name.trim()) {
+      setError("Please enter your name.");
       return;
     }
 
-    const text = encodeURIComponent(
+    if (!/^[6-9]\d{9}$/.test(form.phone)) {
+      setError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    const message = encodeURIComponent(
       `Hello TailorPro!
 
 Name: ${form.name}
@@ -67,150 +44,126 @@ Message: ${form.message || "No message"}`
     );
 
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`,
-      "_blank",
-      "noopener,noreferrer"
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,
+      "_blank"
     );
-
-    setSent(true);
 
     setForm({
       name: "",
       phone: "",
       service: "Custom Suit",
-      message: "",
+      message: ""
     });
-
-    setTimeout(() => {
-      setSent(false);
-    }, 5000);
   };
 
   return (
     <>
       <section className="page-hero">
         <div className="container">
-          <p className="tag fade-up">Get In Touch</p>
-
-          <h1 className="fade-up d1">
-            Contact <span className="gold-text">Us</span>
-          </h1>
-
-          <p className="fade-up d2">
-            Appointment book karo athva koi pan prashna puchho.
-          </p>
+          <p className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</p>
+          <h1>Get In <span>Touch</span></h1>
+          <p>Let's discuss your next perfect outfit.</p>
         </div>
       </section>
 
-      <section>
+      <section className="section-padding">
         <div className="container contact-grid">
-          <div className="contact-info reveal">
-            <h2>
-              Let's Stitch <span className="gold-text">Something Great</span>
-            </h2>
+
+          <div className="contact-info">
+            <p className="eyebrow">CONTACT DETAILS</p>
+            <h2>Let's Create<br /><span>Something Great.</span></h2>
 
             <p>
-              Amari shop par aavo athva form bharo, amey tarat j sampark karishu.
+              Have a question or want to book an appointment?
+              Send us a message. We would be happy to help.
             </p>
 
-            <div className="info-item">
+            <div className="contact-detail">
               <span>📍</span>
               <div>
-                <h4>Address</h4>
+                <h4>Our Location</h4>
                 <p>Alkapuri, Vadodara, Gujarat</p>
               </div>
             </div>
 
-            <div className="info-item">
+            <div className="contact-detail">
               <span>📞</span>
               <div>
-                <h4>Phone</h4>
+                <h4>Call Us</h4>
                 <p>+91 98765 43210</p>
               </div>
             </div>
 
-            <div className="info-item">
-              <span>✉️</span>
+            <div className="contact-detail">
+              <span>✉</span>
               <div>
                 <h4>Email</h4>
                 <p>hello@tailorpro.com</p>
               </div>
             </div>
 
-            <div className="info-item">
-              <span>🕘</span>
+            <div className="contact-detail">
+              <span>◷</span>
               <div>
                 <h4>Working Hours</h4>
-                <p>Mon - Sat: 10AM - 9PM</p>
+                <p>Monday - Saturday: 10 AM - 9 PM</p>
               </div>
             </div>
           </div>
 
-          <form
-            className="form reveal delay-2"
-            onSubmit={handleSubmit}
-            noValidate
-          >
-            <h3>Book Appointment</h3>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <h3>Book An Appointment</h3>
+            <p>Fill in your details and connect with us on WhatsApp.</p>
 
-            <div className="field">
-              <input
-                type="text"
-                name="name"
-                placeholder="Your Name"
-                value={form.name}
-                onChange={handleChange}
-              />
-              {errors.name && <small>{errors.name}</small>}
-            </div>
+            <label>Your Name</label>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter your full name"
+              value={form.name}
+              onChange={handleChange}
+            />
 
-            <div className="field">
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Mobile Number"
-                maxLength={10}
-                value={form.phone}
-                onChange={handleChange}
-              />
-              {errors.phone && <small>{errors.phone}</small>}
-            </div>
+            <label>Mobile Number</label>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="10-digit mobile number"
+              maxLength={10}
+              value={form.phone}
+              onChange={handleChange}
+            />
 
-            <div className="field">
-              <select
-                name="service"
-                value={form.service}
-                onChange={handleChange}
-              >
-                <option>Custom Suit</option>
-                <option>Blazer</option>
-                <option>Shirt / Trouser</option>
-                <option>Blouse</option>
-                <option>Lehenga / Gown</option>
-                <option>Alteration</option>
-              </select>
-            </div>
+            <label>Select Service</label>
+            <select
+              name="service"
+              value={form.service}
+              onChange={handleChange}
+            >
+              <option>Custom Suit</option>
+              <option>Blazer</option>
+              <option>Shirt / Trouser</option>
+              <option>Blouse</option>
+              <option>Lehenga / Gown</option>
+              <option>Alteration</option>
+            </select>
 
-            <div className="field">
-              <textarea
-                name="message"
-                rows="4"
-                placeholder="Your Message"
-                value={form.message}
-                onChange={handleChange}
-              />
-            </div>
+            <label>Your Message</label>
+            <textarea
+              name="message"
+              rows="4"
+              placeholder="Tell us about your requirements..."
+              value={form.message}
+              onChange={handleChange}
+            />
 
-            <button type="submit" className="btn btn-gold full">
-              Send on WhatsApp
+            {error && <p className="form-error">{error}</p>}
+
+            <button type="submit" className="btn btn-gold form-submit">
+              Send Message on WhatsApp ↗
             </button>
-
-            {sent && (
-              <p className="success">
-                ✅ Thank you! WhatsApp khuli gayu che.
-              </p>
-            )}
           </form>
+
         </div>
       </section>
     </>
